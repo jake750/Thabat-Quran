@@ -16,7 +16,7 @@ out = os.path.join(DIST, 'Thabat-Quran-Windows.zip')
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     for n in sorted(os.listdir(DIST)):
         p = os.path.join(DIST, n)
-        if os.path.isfile(p) and not n.endswith('.zip'):
+        if os.path.isfile(p) and not n.endswith(('.zip', '.apk')):
             z.write(p, 'Thabat-Quran/' + n)
     z.write(os.path.join(D, 'win', 'Thabat-Quran.bat'), 'Thabat-Quran/Thabat-Quran.bat')
     with zipfile.ZipFile(base) as b:
