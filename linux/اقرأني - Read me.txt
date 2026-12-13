@@ -1,0 +1,19 @@
+ثبات · قرآن — لنظام لينكس
+==================================
+التثبيت: افتح طرفية داخل هذا المجلد واكتب:
+    bash install.sh
+يُنسخ التطبيق إلى ~/Thabat-Quran ويُضاف «ثبات · قرآن» إلى قائمة التطبيقات (لهذا المستخدم فقط، دون كلمة مرور).
+أو شغّل Thabat-Quran.sh مباشرة دون تثبيت.
+يفتح في نافذة خاصة مع Chrome أو Chromium أو Edge أو Brave أو Vivaldi (حزمة عادية أو Flatpak)، وإلا في المتصفح الافتراضي.
+بياناته منفصلة عن ثبات. للإزالة: bash install.sh --uninstall
+
+Thabat Quran — for Linux
+========================
+Install: open a terminal in this folder and run:
+    bash install.sh
+The app is copied to ~/Thabat-Quran and «Thabat Quran» joins the applications menu (this user only, no password).
+Or run Thabat-Quran.sh directly without installing.
+It opens in its own window with Chrome, Chromium, Edge, Brave or Vivaldi (package or Flatpak); otherwise in the default browser.
+Its data is kept apart from Thabat's. To remove: bash install.sh --uninstall
+
+created by jake750_

@@ -1,0 +1,17 @@
+ثبات · قرآن — لنظام ماك
+================================
+1) انقل مجلد Thabat-Quran إلى مكان ثابت (مثل مجلد المستندات).
+2) افتح Create-Shortcut.command (اضغط عليه بالزر الأيمن ← فتح، في المرة الأولى) ليُضاف «Thabat Quran» إلى التطبيقات.
+3) أو افتح Thabat-Quran.command مباشرة.
+يفتح التطبيق في نافذة خاصة إن وُجد Chrome أو Edge أو Brave أو Chromium، وإلا في Safari.
+بياناته منفصلة عن ثبات، فيمكن استعمال الاثنين في المتصفح نفسه.
+
+Thabat Quran — for macOS
+========================
+1) Move the Thabat-Quran folder somewhere it will stay (e.g. Documents).
+2) Open Create-Shortcut.command (right-click → Open the first time) to add "Thabat Quran" to Applications.
+3) Or open Thabat-Quran.command directly.
+It opens in its own window with Chrome, Edge, Brave or Chromium; otherwise in Safari.
+Its data is kept apart from Thabat's, so both can be used in the same browser.
+
+created by jake750_
