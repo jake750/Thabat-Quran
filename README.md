@@ -16,7 +16,10 @@ created by **jake750_**
 git clone --recurse-submodules <this repo>
 python build.py        # dist/Thabat-Quran.html (+ side files)
 python package.py      # dist/Thabat-Quran-Windows.zip (mushaf/ and tafsir/ from Thabat's latest release)
+python android/mkapk.py   # dist/Thabat-Quran.apk, package tn.thabat.quran (needs THABAT_KS_PASS to sign)
 ```
 Update to a newer Thabat: `git -C thabat pull origin main && python build.py && git add thabat`.
 
-Not yet: an Android APK (needs its own package id and signing), Mac/Linux packages, its own update channel.
+Android: the shell is Thabat's own released APK with a renamed package (`tn.thabat.quran`, installs beside Thabat), without Thabat's widgets, tile, shortcuts and share targets; `VERSION_CODE` in `android/mkapk.py` goes up by one each release.
+
+Not yet: Mac/Linux packages, its own update channel.

@@ -16,7 +16,7 @@
   sgAll=function(){return SETG};
   /* and inside those groups, the rows about Thabat's other pages, the PC helper and Thabat's own updates and sharing */
   const QED_ROWS=['set.dict','cth.t','set.sw','set.simple','ar.t','set.tips','tdc.l','pdlv.l','acr.t','tkf.set','tk13.perS','tkn.set','rcw.t','rc.list','tdl.set','ol.l','wk.l','nv.t','uu.t','pv3.cmd',
-    'ws.l','k14.hrL','auto.tray','auto.t','set.tn','set.dnd','pcn.s','shr.t','upd2.t','upd.t','srv.upd','vers.t','jrn.t','demo.t','cd13.more','su6.t','k14.mvT','obs2.t','imp.t','set.ytKey','bk.wk'];
+    'ws.l','k14.hrL','auto.tray','auto.t','set.tn','set.dnd','pcn.s','shr.t','upd2.t','upd.t','srv.upd','vers.t','jrn.t','demo.t','cd13.more','su6.t','k14.mvT','obs2.t','imp.t','set.ytKey','bk.wk','and.s'];
   function qedSetHide(){try{const K=qedCards(),R=new Set(QED_ROWS.map(k=>t(k)));setCards().forEach(c=>{c.classList.toggle('qedoff',!K.has(sgKey(c)));
     c.querySelectorAll('.field').forEach(f=>{const l=f.querySelector('label');if(l)f.classList.toggle('qedoff',R.has(l.textContent.trim()))})})}catch(e){}}
   hookFn('sgApply',()=>sgApply,f=>{sgApply=f},'post',qedSetHide);
