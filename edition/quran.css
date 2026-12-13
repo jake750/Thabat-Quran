@@ -1,0 +1,20 @@
+
+/* ============ Thabat Quran edition ============ */
+/* only the Quran and settings in the navigation; the other pages stay in the code but are never shown */
+nav.side .navbtn:not([data-v=quran]):not([data-v=set]){display:none!important}
+#v-today,#v-cal,#v-brief,#v-boards,#v-lib{display:none!important}
+#v-set .card.qedoff,#v-set .field.qedoff{display:none!important}
+/* the guided tour walks through Thabat's other pages; the notifications bell and the navigation bar are not needed:
+   one round button at the top (where the tour button was) switches between the Quran and settings */
+#helpBtn,#nclBtn{display:none!important}
+nav.side{display:none!important}
+.app{grid-template-columns:minmax(0,1fr)!important}
+main{grid-column:1/-1!important}
+#qedSet{position:fixed;top:12px;inset-inline-end:14px;z-index:40;width:34px;height:34px;padding:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--accent) 60%,var(--line));color:var(--accent);background:var(--panel);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;transition:transform .25s var(--apm-snappy,ease)}
+#qedSet:active{transform:scale(.9)}
+#qedSet svg{width:18px;height:18px}
+html.qfs #qedSet,html.wbpres #qedSet{display:none}
+@media(max-width:700px){#qedSet{top:8px;inset-inline-end:8px;width:32px;height:32px}}
+/* the start-up screen: «قرآن» under the name */
+#thSplash .tsq{margin-top:-18px;font-weight:600;font-size:22px;letter-spacing:.5px;color:var(--water);user-select:none;animation:tsIn .5s .06s cubic-bezier(.22,1,.36,1) both}
+html.rmotion #thSplash .tsq{animation:none}

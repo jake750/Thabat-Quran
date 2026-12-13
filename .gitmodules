@@ -1,0 +1,4 @@
+[submodule "thabat"]
+	path = thabat
+	url = https://github.com/jake750/Thabat.git
+	ignore = dirty
