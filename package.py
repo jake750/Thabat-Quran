@@ -27,19 +27,19 @@ def put(z, name, data, exe=False):
 def script(p):   # launchers always go out with LF line endings
     return open(p, 'rb').read().replace(b'\r\n', b'\n')
 
+LOGO = os.path.join(D, 'edition', 'logo')   # the edition's own icons (edition/logo/make_icons.py)
 with zipfile.ZipFile(base) as b:
     shared = [(i.filename[len('Thabat/'):], b.read(i)) for i in b.infolist()
               if not i.is_dir() and i.filename.startswith(('Thabat/mushaf/', 'Thabat/tafsir/'))]
-    ico = b.read('Thabat/Thabat.ico')
 own = {
     'Windows': [('Thabat-Quran.bat', open(os.path.join(D, 'win', 'Thabat-Quran.bat'), 'rb').read().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'), False),
-                ('Thabat.ico', ico, False)],
+                ('Thabat.ico', open(os.path.join(LOGO, 'Thabat-Quran.ico'), 'rb').read(), False)],
     'Mac': [(n, script(os.path.join(D, 'mac', n)), True) for n in ('Thabat-Quran.command', 'Create-Shortcut.command')]
            + [('اقرأني - Read me.txt', open(os.path.join(D, 'mac', 'اقرأني - Read me.txt'), 'rb').read(), False),
-              ('Thabat.icns', open(os.path.join(SRC, 'dev', 'mac', 'Thabat.icns'), 'rb').read(), False)],
+              ('Thabat.icns', open(os.path.join(LOGO, 'Thabat-Quran.icns'), 'rb').read(), False)],
     'Linux': [(n, script(os.path.join(D, 'linux', n)), True) for n in ('Thabat-Quran.sh', 'install.sh')]
              + [('اقرأني - Read me.txt', open(os.path.join(D, 'linux', 'اقرأني - Read me.txt'), 'rb').read(), False),
-                ('thabat.png', open(os.path.join(SRC, 'dev', 'linux', 'thabat.png'), 'rb').read(), False)],
+                ('thabat.png', open(os.path.join(LOGO, 'thabat-quran.png'), 'rb').read(), False)],
 }
 for osn, extra in own.items():
     out = os.path.join(DIST, f'Thabat-Quran-{osn}.zip')

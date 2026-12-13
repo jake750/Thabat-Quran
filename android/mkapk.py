@@ -7,9 +7,10 @@
 #   - no home-screen widgets, quick-settings tile, launcher shortcuts, share/«thabat:» link targets, in-app APK install
 #     (all of those belong to Thabat; the shortcuts would even open Thabat itself)
 #   - its file provider gets its own authority (two apps may not share one)
+#   - the launcher icon = the edition's logo (edition/logo/android/), in every theme colour like Thabat's (IconSw.java)
 # Tools: JDK temurin-24, Android SDK build-tools 35.0.1, apktool 2.10.0 (paths as on the owner's PC; see CLAUDE.md of Thabat).
 import os, re, shutil, subprocess, sys, zipfile
-VERSION_CODE = 1
+VERSION_CODE = 2   # 2 = the edition's own logo
 PKG = 'tn.thabat.quran'
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST, CACHE = os.path.join(D, 'dist'), os.path.join(D, 'cache')
@@ -20,6 +21,34 @@ JDK = os.environ.get('THABAT_JDK', r'C:\Users\foura\.jdks\temurin-24.0.2\bin')
 KS = os.environ.get('THABAT_KS', r'C:\Users\foura\Documents\Thabat Dev\android\thabat-signing.keystore')
 CERT = 'cf19fc4a36f04e0ec75c825cce5f99491390c7065c48070ae7156302d04722f0'   # Thabat's signing key
 WORK = os.path.join(CACHE, 'apk-work')
+
+COLORS = {'gold': '#e8b64c', 'orange': '#ff9a3c', 'red': '#ff5e5e', 'pink': '#ff72b8', 'purple': '#ab7dff',
+          'darkblue': '#5b86ff', 'lightblue': '#4fcbff', 'green': '#3fd98a'}   # = Thabat's dev/android/mkicons.py
+
+def recolour(im, col):   # Thabat's rule: only the yellow becomes the theme colour, soft edges stay soft
+    A = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
+    o = im.copy(); px = o.load()
+    for y in range(o.height):
+        for x in range(o.width):
+            r, g, b, a = px[x, y]
+            if not a: continue
+            mx, mn = max(r, g, b), min(r, g, b); c = mx - mn
+            if c < 14 or b > g or b > r: continue
+            f = min(1, c / 253)
+            px[x, y] = tuple(min(255, round(mn + f * k)) for k in A) + (a,)
+    return o
+
+def icons(res):
+    from PIL import Image
+    L = os.path.join(D, 'edition', 'logo', 'android')
+    for d in ('mdpi', 'hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi'):
+        o = os.path.join(res, 'mipmap-' + d); assert os.path.isdir(o), o
+        shutil.copy(os.path.join(L, 'mipmap-' + d, 'ic_launcher.png'), os.path.join(o, 'ic_launcher.png'))
+        fg = Image.open(os.path.join(L, 'mipmap-' + d, 'ic_fg.png')).convert('RGBA')
+        fg.save(os.path.join(o, 'ic_fg.png'))
+        for k, col in COLORS.items():
+            assert os.path.exists(os.path.join(o, 'ic_fg_%s.png' % k)), k
+            recolour(fg, col).save(os.path.join(o, 'ic_fg_%s.png' % k))
 
 def run(cmd, **kw):
     r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', **kw)
@@ -71,6 +100,7 @@ def main():
                 s = re.sub(r'(<string name="app_name">)[^<]*(</string>)', r'\1ثبات · قرآن\2', s)
                 open(p, 'w', encoding='utf-8').write(s)
 
+    icons(os.path.join(dec, 'res'))
     shutil.copy(html, os.path.join(dec, 'assets', 'www', 'Thabat.html'))   # the shell opens assets/www/Thabat.html
     for n in os.listdir(DIST):
         if n.endswith('.js') and os.path.exists(os.path.join(dec, 'assets', 'www', n)):

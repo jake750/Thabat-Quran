@@ -30,9 +30,26 @@ for a in ("indexedDB.open('thabat'", "indexedDB.deleteDatabase('thabat'"):
 # 2. the shim before every other script; the helper key file is not loaded
 one('<title>ثبات</title>', '<title>ثبات · قرآن</title>\n<script>' + rd('shim.js') + '</script>')
 one('<script src="thabat-key.js"></script>', '')
-# 3. the start-up screen
-one('<div class="tsl">ثبات</div>', '<div class="tsl">ثبات</div><div class="tsq">قرآن</div>')
-one("el.firstChild.textContent='Thabat'", "el.firstChild.textContent='Thabat',el.querySelector('.tsq').textContent='Quran'")
+# 3. the edition's logo (edition/logo/: «ثبات» in Thuluth; make_icons.py makes the pictures): page icons + start-up screen.
+#    The splash logo is drawn in the theme's colours (text above, water below), in every language.
+import base64
+LOGO = os.path.join(ED, 'logo')
+b64 = lambda n: base64.b64encode(open(os.path.join(LOGO, n), 'rb').read()).decode()
+for sz, n in (('192x192', 'icon-192.png'), ('32x32', 'icon-32.png')):
+    s, c = re.subn(r'(rel="icon" type="image/png" sizes="%s" href=")data:image/png;base64,[^"]+"' % sz,
+                   lambda m: m.group(1) + 'data:image/png;base64,' + b64(n) + '"', s)
+    assert c == 1, (sz, c)
+lsv = open(os.path.join(LOGO, 'thabat-thuluth.svg'), encoding='utf-8').read()
+LD = re.search(r' d="([^"]+)"', lsv).group(1)
+x0, y0, w, h = map(float, re.search(r'viewBox="([^"]+)"', lsv).group(1).split())
+wat = float(re.search(r'data-water="([0-9.]+)"', lsv).group(1))
+splash = ('<svg class="tsgw" viewBox="%g %g %g %g" aria-label="ثبات"><g transform="scale(1,-1)">'
+          '<clipPath id="tsgC"><rect x="-5000" y="-5000" width="20000" height="%g"/></clipPath>'
+          '<path d="%s" fill="var(--text)" stroke="var(--text)" stroke-width="28" stroke-linejoin="round"/>'
+          '<path d="%s" fill="var(--water)" stroke="var(--water)" stroke-width="28" stroke-linejoin="round" clip-path="url(#tsgC)"/>'
+          '</g></svg>') % (x0, -(y0 + h), w, h, 5000 + wat, LD, LD)
+one('<div class="tsl">ثبات</div>', '<div class="tsl tsg">' + splash + '</div><div class="tsq">قرآن</div>')
+one("el.firstChild.textContent='Thabat'", "el.querySelector('.tsq').textContent='Quran'")
 # 4. styles at the end of the first style sheet, code at the end of the app's script
 i = s.index('</style>'); s = s[:i] + rd('quran.css') + s[i:]
 m = s.index('<script type="text/x-thabat" id="thMain">'); k = s.index('</script>', m)

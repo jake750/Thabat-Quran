@@ -39,6 +39,8 @@
     b.title=t(k);b.setAttribute('aria-label',t(k))}catch(e){}}
   {const _sv2=showView;showView=function(...a){const r=_sv2.apply(this,a);qedSetBtn();return r}}
   hookFn('applyI18n',()=>applyI18n,f=>{applyI18n=f},'post',()=>{const b=$('#qedSet');if(b)b.dataset.to='';qedSetBtn()});
+  /* Thabat schedules its first-run location window (prayer times) before this code runs: the edition skips it; «change location» in settings still opens it */
+  {const _os=openSetup;openSetup=function(first,...a){if(first)return;return _os.call(this,first,...a)}}
   qedFirst();qedBrand();qedSetBtn();
   if(!QED_VIEWS.includes(curView()))showView('quran');
   setTimeout(()=>{qedBrand();if(!QED_VIEWS.includes(curView()))showView('quran')},800);

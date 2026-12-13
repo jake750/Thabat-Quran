@@ -18,3 +18,8 @@ html.qfs #qedSet,html.wbpres #qedSet{display:none}
 /* the start-up screen: «قرآن» under the name */
 #thSplash .tsq{margin-top:-18px;font-weight:600;font-size:22px;letter-spacing:.5px;color:var(--water);user-select:none;animation:tsIn .5s .06s cubic-bezier(.22,1,.36,1) both}
 html.rmotion #thSplash .tsq{animation:none}
+
+/* the edition's logo on the start-up screen (build.py puts the Thuluth «ثبات» there, drawn in the theme colours) */
+#thSplash .tsl.tsg{background:none;color:inherit;line-height:0;font-size:0}
+#thSplash .tsgw{display:block;height:92px;width:auto;overflow:visible}
+#thSplash .tsg+.tsq{margin-top:-6px}
