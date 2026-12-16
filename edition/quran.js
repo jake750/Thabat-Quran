@@ -24,7 +24,7 @@
   try{PG_TIPS.quran=PG_TIPS.quran.filter(k=>k!=='pg.q3')}catch(e){}
   /* a fresh install: no Thabat welcome (it is about the day between the prayers), no prayer-location setup, no page tour,
      and the prayer alerts off (this edition has no prayer page; the Quran reminders still use the prayer times) */
-  function qedFirst(){try{S.welcomed=1;S.setupDone=1;S.tourDone=1;if(S.qed&&S.qed.init)return;S.qed={init:Date.now()};const P=S.settings&&S.settings.prayer;if(P){P.enabled=false;P.atTime=false;P.pause=false}save()}catch(e){}}
+  function qedFirst(){try{S.welcomed=1;S.setupDone=1;S.tourDone=1;S.gestSeen=1;if(S.qed&&S.qed.init)return;S.qed={init:Date.now()};const P=S.settings&&S.settings.prayer;if(P){P.enabled=false;P.atTime=false;P.pause=false}save()}catch(e){}}
   /* the command palette (Ctrl+K): only the Quran's own commands, settings and the look */
   const QED_CMD=/قرآن|القرآن|مصحف|مصاحف|حفظ|محفوظ|ختم|ورد|تلاو|تفسير|سور|آي|تسميع|مراجعة|الإعدادات|المظهر|الفاتح|الداكن|الألوان|الخطوط|اختصارات|quran|qur'an|mushaf|hifz|memor|khatm|wird|tafsir|surah|sura|ayah|recit|review|settings|theme|dark|light|colou?r|font|shortcut|kuran|hatim|ayet|ayar|tema/i,
     QED_CMDX=/أسبوع|الربع|البطاقات|الجدار|الأفكار|قارن|رمضان|حصاد|سنتي|روابط|الروابط|وسوم|الوسوم|مقال|صوتيات|week|quarter|flashcard|wall|inbox|journal|ramadan|harvest|links?\b|tags?\b|article|my year/i;
