@@ -1,0 +1,101 @@
+# Every repeating timer of Thabat's code, by the first characters of what it runs (build.py checks this list on each build).
+#   +  runs in this edition (the Quran, the look, storage, sync)      -  never starts here (prayers, adhkar, tasks, events, timer, library, PC helper…)
+# A timer that is on neither side stops the build: a new Thabat timer must be put here on purpose, so no new reminder can slip in.
++ ()=>{document.title=(f++%2)?t('app'):'🔔 '+title;
+- ()=>{if(!S.prayPop){clearInterval(showPrayPop._f
++ androidSchedule,10*6e4)
++ ()=>{if(!document.hidden)syncNow()},3*6e4);
++ powerCheck,3*6e4)
+- ()=>plCheckAsk(),6e4);
+- fastCheck,6e4)
+- evCheck,3e4)
+- idleCheck,6e4)
+- prayExtraCheck,6e4)
+- ()=>{if(curView()==='today')renderTodayEv()},6e4
++ ()=>{const b=$('#neRec');if(b)b.textContent='⏹ '
++ nightApply,6e4)
++ ()=>{if(SY.token&&!document.hidden&&!syBusy)sync
+- ()=>prayLaterAsk(),3e4);setTimeout(()=>prayLater
+- nightChecks,6e4)
++ hplanCheck,10*6e4)
+- tpCheck,3e4)
+- fgPoll,30000)
+- wrCheck,6e4)
+- ()=>badgesCheck(),5*6e4);setTimeout(()=>{if(!S.b
+- dwCheck,6e4)
+- ()=>{if(tmrDue()){const d=day(todayKey());if(!d.
+- ()=>{const m=+S.settings.maxH||0;if(!m)return;co
+- ()=>icsSync(),36e5);
+- dlCheck,6e4)
+- ()=>{pcnAlive();pcnPush()},45e3);setTimeout(()=>
+- ()=>{const f=S.settings.friend;if(!f||!S.setting
++ ()=>{if(!S.qfsT)return;if(!document.documentElem
++ ()=>{if(curView()==='set')ensureCredit()},15000)
+- endCheck,60000)
+- ()=>{if(ANDROID||!W3().friLast&&!W3().friSal)ret
++ ()=>{const on=QA.playing&&QA.el&&!QA.el.paused,n
++ ()=>{if(!$('#noteModal').classList.contains('on'
+- ()=>{if(ANDROID)return;const k=todayKey(),hm=new
+- ()=>{if(!document.hidden)renderDistrBtn()},3000)
+- ()=>{const T=S.timer;if(!T||T.mode!=='work'||!T.
+- ()=>{if(ANDROID)return;const out=[],now=Date.now
+- wxPush,5*6e4)
+- async()=>{if(!$('#lnSt')){clearInterval(poll);re
++ ()=>{const fs=document.documentElement.classList
++ ()=>{if(andLiftMigrate()||++n>20)clearInterval(i
+- ()=>{if(curView()==='today'&&!document.hidden&&!
+- ()=>{if(curView()==='today'&&!document.hidden)tr
+- ()=>{const m=$('main'),p=LDND.pt;if(!m||!p)retur
+- tcdTick,30000)
+- bkTick,15000)
+- ()=>{if(!PYH){pyhProbe();return}fetch(HELPER+'/a
+- ()=>{const q=Math.min(1,(Date.now()-t0)/(fs*1000
+- ()=>{try{if(curView()==='today'&&!document.hidden){const f=f
+- ()=>{try{const C=wtrCfg();if(!C.on||!C.rem||ANDR
+- ()=>{try{calwPush()}catch(e){}},10*6e4);
++ ()=>stwCheck(),6*36e5);
+- ()=>{try{if(curView()==='today'&&!document.hidden){const v=t
+- ()=>{try{if(tdl()==='bento'&&MOB.matches&&curVie
+- ()=>{const d=TMV.d;if(!d)return;const H=innerHei
+- ()=>{try{if(curView()==='today'&&!document.hidden){tda
+- ()=>{if(!$('#bkReader.on')){try{flushSave()}catc
++ ()=>{try{alPaint();if(S.settings.pauseUntil&&!al
++ ()=>{try{if(curView()==='quran'&&!document.hidde
+- ()=>{try{if(curView()==='today'&&!document.hidden)tco
+- ()=>{try{if(ANDROID||S.settings.admRem===false)r
+- ()=>{audSync().catch(()=>{})},10*6e4);
+- ()=>ytuRun().catch(()=>{}),6*36e5);
++ async()=>{const R=RIWAYAT[S.quran.riwaya];if(!R|
++ tsMinePump,5000)
+- ()=>obsTick(true),60000);setTimeout(()=>obsTick(
++ ()=>{const gone=!box.contains(im),ok=im.complete
+- autoTake,5000)
+- evwCheck,6e4)
+- ()=>{try{contPush()}catch(e){}},120000);
+- ()=>{const b=$('#infoBox');if(!b||!b.classList.c
+- ()=>{try{cdnPush()}catch(e){}},300000);
+- ()=>{try{wlkTick()}catch(e){}},60000);
+- ()=>tglPush(),6e4);setTimeout(()=>tglPush(true),
+- ()=>{const i=$('#taskIn');if(!i||i.value||docume
+- ()=>{try{if(typeof curView==='function'&&curView
+- ()=>{wbAutoPan();if(down||(typeof WB!=='undefine
+- wbBarKeep,1500)
+- tk13BkCount,3000)
+- tk13PerCheck,60000)
++ ()=>{try{if(!qrpOn()||document.hidden||curView()
+- an8PtkPush,120000)
+- an8DimTick,1200)
++ k14WinTick,3000)
+- k14MacInb,4000)
+- n17TTick,500)
++ orbTick,100)
+- ()=>fdvTrayPush(),6e4);setTimeout(()=>fdvTrayPus
+- fdvBarTake,15000)
++ ()=>{try{if(qbvLight()&&curView()==='quran')rend
++ ()=>{try{if($('#qbvFs'))qbvFsPaint()}catch(e){}}
++ ()=>{try{const min=+S.settings.qKoMin||0;if(min&
++ ()=>{if(!b.isConnected){clearInterval(Q8A.holdI)
++ ()=>{const els=$$('.q8etm[data-t0]');if(!els.len
++ ()=>{rollover();if(todayKey()!==curKey)renderTod
++ ()=>autoBackup(),6*36e5);maybeTour();takeOpen();
++ ()=>folderBackup(),5*6e4);

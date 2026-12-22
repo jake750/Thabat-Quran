@@ -26,3 +26,12 @@ html.rmotion #thSplash .tsq{animation:none}
 
 /* PC: the search button stood against the round button */
 @media(min-width:701px){#gsBtn{inset-inline-end:56px!important}}
+
+/* what belongs to Thabat's other pages inside the Quran part: the board, the wird and surah tasks, the calendar appointment, the PC tray and top bar */
+.aymenu [data-x=board],#tfsBoard,.qweblk [data-qwe=task],.qwefix .field,.qwefix [data-qwek=kahf],.qrmc[data-qrm=tsm],.qrmwh [data-qrmx=tray],.qrmwh [data-qrmx=bar],#tfxTm,[data-thl],#mpRow,#lngHelp{display:none!important}
+html:not(.android) .qrmc[data-qrm=where]{display:none!important}
+/* an update is ready: a dot on the gear */
+#qedSet.qedup::after{content:"";position:absolute;top:-1px;inset-inline-end:-1px;width:9px;height:9px;border-radius:50%;background:var(--accF);border:2px solid var(--bg)}
+#aboutV .qedeng{display:block;margin-top:3px;font-weight:400}
+/* light glass: the windows with long text (what's new, privacy, the import) stood grey with grey letters */
+html.st-glass.mode-light #infoModal .box{background:color-mix(in srgb,#fff 94%,transparent)!important}

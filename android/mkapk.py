@@ -6,11 +6,12 @@
 #   - name «ثبات · قرآن»; versionCode = this edition's own counter (VERSION_CODE below)
 #   - no home-screen widgets, quick-settings tile, launcher shortcuts, share/«thabat:» link targets, in-app APK install
 #     (all of those belong to Thabat; the shortcuts would even open Thabat itself)
+#   - no adhan player and no permission this app has no use for (camera, full-screen alarms); «do not disturb» stays: the full-screen mushaf can turn it on while you read
 #   - its file provider gets its own authority (two apps may not share one)
 #   - the launcher icon = the edition's logo (edition/logo/android/), in every theme colour like Thabat's (IconSw.java)
 # Tools: JDK temurin-24, Android SDK build-tools 35.0.1, apktool 2.10.0 (paths as on the owner's PC; see CLAUDE.md of Thabat).
 import os, re, shutil, subprocess, sys, zipfile
-VERSION_CODE = 3   # 2 = the edition's own logo · 3 = Thabat 3.235.0, al-Tabari
+VERSION_CODE = 4   # 2 = the edition's own logo · 3 = Thabat 3.235.0, al-Tabari · 4 = 4.0.0, an app of its own
 PKG = 'tn.thabat.quran'
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST, CACHE = os.path.join(D, 'dist'), os.path.join(D, 'cache')
@@ -65,7 +66,9 @@ def main():
     if '--no-build' not in sys.argv:
         subprocess.run([sys.executable, os.path.join(D, 'build.py')], check=True)
     html = os.path.join(DIST, 'Thabat-Quran.html')
-    ver = open(html, encoding='utf-8').read().split("APP_VER='", 1)[1].split("'", 1)[0]
+    ver = open(html, encoding='utf-8').read().split("APP_VER='", 1)[1].split("'", 1)[0]      # the Thabat it is built on (whose shell and tafsirs it takes)
+    qver = open(os.path.join(D, 'edition', 'VERSION'), encoding='utf-8').read().strip()      # this app's own version
+    assert "window.THABAT_QVER='%s'" % qver in open(html, encoding='utf-8').read(), 'dist/ was built from another edition/VERSION: run build.py'
     os.makedirs(CACHE, exist_ok=True)
     base = os.path.join(CACHE, 'Thabat.apk')
     try: had = zipfile.ZipFile(base).read('assets/www/Thabat.html').split(b"APP_VER='", 1)[1].split(b"'", 1)[0].decode()
@@ -85,14 +88,18 @@ def main():
     m = sub1(r'\s*<receiver [^>]*android:name="tn\.thabat\.app\.Widget\d*"[^>]*>.*?</receiver>', '', m)        # home-screen widgets
     m = sub1(r'\s*<service [^>]*android:name="tn\.thabat\.app\.ThabatTile"[^>]*>.*?</service>', '', m)         # quick-settings tile
     m = sub1(r'\s*<uses-permission [^>]*android:name="android\.permission\.REQUEST_INSTALL_PACKAGES"[^>]*/>', '', m)
+    m = sub1(r'\s*<service [^>]*android:name="tn\.thabat\.app\.AdhanService"[^>]*(?:/>|>.*?</service>)', '', m)     # the adhan
+    for x in ('CAMERA', 'USE_FULL_SCREEN_INTENT'):
+        m = sub1(r'\s*<uses-permission [^>]*android:name="android\.permission\.%s"[^>]*/>' % x, '', m)
+    m = sub1(r'\s*<uses-feature [^>]*android:name="android\.hardware\.camera"[^>]*/>', '', m)
     m = sub1(r'android:authorities="tn\.thabat\.app\.apk"', f'android:authorities="{PKG}.apk"', m)
-    assert 'Widget' not in m and 'shortcuts' not in m and 'android.intent.action.SEND' not in m
+    assert 'Widget' not in m and 'AdhanService' not in m and 'MediaSvc' in m and 'AlarmReceiver' in m and 'shortcuts' not in m and 'android.intent.action.SEND' not in m
     open(mf, 'w', encoding='utf-8').write(m)
 
     y = os.path.join(dec, 'apktool.yml'); t = open(y, encoding='utf-8').read()
     t = sub1(r'renameManifestPackage: \S+', f'renameManifestPackage: {PKG}', t)
     t = sub1(r"versionCode: '?\d+'?", f'versionCode: {VERSION_CODE}', t)
-    t = sub1(r"versionName: '?[^\n']+'?", f'versionName: {ver}', t)
+    t = sub1(r"versionName: '?[^\n']+'?", f'versionName: {qver}', t)
     open(y, 'w', encoding='utf-8').write(t)
 
     for dp, _, fs in os.walk(os.path.join(dec, 'res')):
@@ -123,7 +130,7 @@ def main():
     run([os.path.join(JDK, 'java'), '-jar', signer, 'sign', '--ks', KS, '--ks-pass', 'env:THABAT_KS_PASS', '--ks-key-alias', 'thabat',
          '--min-sdk-version', '26', '--v4-signing-enabled', 'false', '--out', out, a], env=env)
     assert CERT in run([os.path.join(JDK, 'java'), '-jar', signer, 'verify', '--print-certs', out], env=env), 'unexpected key'
-    print('signed', out, os.path.getsize(out) // 1024, 'KB, Thabat', ver)
+    print('signed', out, os.path.getsize(out) // 1024, 'KB, version', qver, '· Thabat', ver)
 
 if __name__ == '__main__':
     main()
