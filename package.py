@@ -3,8 +3,8 @@
 #   dist/Thabat-Quran-Mac.zip       Thabat-Quran.command, Create-Shortcut.command      (mac/)  + Thabat.icns
 #   dist/Thabat-Quran-Linux.zip     Thabat-Quran.sh, install.sh                        (linux/) + thabat.png
 #   python package.py            builds first (build.py), then packages
-# The mushaf fonts (mushaf/) and the tafsir files (tafsir/) are taken from Thabat's latest release zip
-# (downloaded once into cache/ with the GitHub CLI), so this repository never stores them.
+# The mushaf fonts (mushaf/) and the tafsir files (tafsir/) are taken from the release zip of the same Thabat version
+# (downloaded into cache/ with the GitHub CLI when the cached one is of another version), so this repository never stores them.
 import os, subprocess, sys, zipfile
 D = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(D, 'dist'); CACHE = os.path.join(D, 'cache')
@@ -14,9 +14,13 @@ if '--no-build' not in sys.argv:
 ver = open(os.path.join(DIST, 'Thabat-Quran.html'), encoding='utf-8').read().split("APP_VER='", 1)[1].split("'", 1)[0]
 os.makedirs(CACHE, exist_ok=True)
 base = os.path.join(CACHE, 'Thabat-Windows.zip')
-if not os.path.exists(base):
+def ver_in(path, name):   # the APP_VER inside a cached Thabat package
+    try:
+        with zipfile.ZipFile(path) as z: return z.read(name).split(b"APP_VER='", 1)[1].split(b"'", 1)[0].decode()
+    except Exception: return ''
+if ver_in(base, 'Thabat/Thabat.html') != ver:   # a cache from an older Thabat would bring that one's tafsir files
     gh = os.environ.get('GH', r'C:\Program Files\GitHub CLI\gh.exe')
-    subprocess.run([gh if os.path.exists(gh) else 'gh', 'release', 'download', '-R', 'jake750/Thabat', '-p', 'Thabat-Windows.zip', '-D', CACHE, '--clobber'], check=True)
+    subprocess.run([gh if os.path.exists(gh) else 'gh', 'release', 'download', 'v' + ver, '-R', 'jake750/Thabat', '-p', 'Thabat-Windows.zip', '-D', CACHE, '--clobber'], check=True)
 
 def put(z, name, data, exe=False):
     i = zipfile.ZipInfo('Thabat-Quran/' + name, (2026, 1, 1, 0, 0, 0))

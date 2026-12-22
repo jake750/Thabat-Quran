@@ -35,6 +35,10 @@
   try{var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){if(bad(u))u='about:blank#thq-no-helper';return xo.apply(this,[m,u].concat([].slice.call(arguments,2)))}}catch(e){}
   try{var WS=window.WebSocket;if(WS){window.WebSocket=function(u,p){if(bad(u))throw new DOMException('blocked','SecurityError');return p===undefined?new WS(u):new WS(u,p)};window.WebSocket.prototype=WS.prototype;['CONNECTING','OPEN','CLOSING','CLOSED'].forEach(function(k){window.WebSocket[k]=WS[k]})}}catch(e){}
   try{var ES=window.EventSource;if(ES){window.EventSource=function(u,o){if(bad(u))throw new DOMException('blocked','SecurityError');return new ES(u,o)};window.EventSource.prototype=ES.prototype}}catch(e){}
+  /* 3. Thabat's own reminders (a prayer about to end, the night review, tasks, events, fasting…) never start here: their pages are not in this edition.
+        edition/quran.js stops the ones that are not a named timer. Nothing is written to the settings, so a device that syncs with Thabat keeps Thabat's reminders. */
+  var THCHK=/^(endCheck|dwCheck|dlCheck|evCheck|evwCheck|fastCheck|idleCheck|nightChecks|prayExtraCheck|tk13PerCheck|tpCheck|wrCheck)$/;
+  ['setInterval','setTimeout'].forEach(function(n){var o=window[n];window[n]=function(f){return typeof f==='function'&&THCHK.test(f.name)?0:o.apply(window,arguments)}});
   window.THABAT_EDITION='quran';
   document.documentElement.classList.add('qed');
 })();

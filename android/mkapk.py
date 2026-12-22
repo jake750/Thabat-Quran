@@ -10,7 +10,7 @@
 #   - the launcher icon = the edition's logo (edition/logo/android/), in every theme colour like Thabat's (IconSw.java)
 # Tools: JDK temurin-24, Android SDK build-tools 35.0.1, apktool 2.10.0 (paths as on the owner's PC; see CLAUDE.md of Thabat).
 import os, re, shutil, subprocess, sys, zipfile
-VERSION_CODE = 2   # 2 = the edition's own logo
+VERSION_CODE = 3   # 2 = the edition's own logo · 3 = Thabat 3.235.0, al-Tabari
 PKG = 'tn.thabat.quran'
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST, CACHE = os.path.join(D, 'dist'), os.path.join(D, 'cache')
@@ -68,9 +68,11 @@ def main():
     ver = open(html, encoding='utf-8').read().split("APP_VER='", 1)[1].split("'", 1)[0]
     os.makedirs(CACHE, exist_ok=True)
     base = os.path.join(CACHE, 'Thabat.apk')
-    if not os.path.exists(base):
+    try: had = zipfile.ZipFile(base).read('assets/www/Thabat.html').split(b"APP_VER='", 1)[1].split(b"'", 1)[0].decode()
+    except Exception: had = ''
+    if had != ver:   # the shell carries the tafsir files too: it must be the APK of the same Thabat version
         gh = r'C:\Program Files\GitHub CLI\gh.exe'
-        run([gh if os.path.exists(gh) else 'gh', 'release', 'download', '-R', 'jake750/Thabat', '-p', 'Thabat.apk', '-D', CACHE, '--clobber'])
+        run([gh if os.path.exists(gh) else 'gh', 'release', 'download', 'v' + ver, '-R', 'jake750/Thabat', '-p', 'Thabat.apk', '-D', CACHE, '--clobber'])
     shutil.rmtree(WORK, ignore_errors=True); os.makedirs(WORK)
     dec = os.path.join(WORK, 'dec')
     run([os.path.join(JDK, 'java'), '-jar', APKTOOL, 'd', '-s', '-f', '-o', dec, base])

@@ -23,8 +23,23 @@
   /* the Quran page's tips: the third one sends you to the library, which is not here */
   try{PG_TIPS.quran=PG_TIPS.quran.filter(k=>k!=='pg.q3')}catch(e){}
   /* a fresh install: no Thabat welcome (it is about the day between the prayers), no prayer-location setup, no page tour,
-     and the prayer alerts off (this edition has no prayer page; the Quran reminders still use the prayer times) */
-  function qedFirst(){try{S.welcomed=1;S.setupDone=1;S.tourDone=1;S.gestSeen=1;if(S.qed&&S.qed.init)return;S.qed={init:Date.now()};const P=S.settings&&S.settings.prayer;if(P){P.enabled=false;P.atTime=false;P.pause=false}save()}catch(e){}}
+     no prayer alerts (stopped below, not in the settings; the Quran reminders still use the prayer times) */
+  function qedFirst(){try{S.welcomed=1;S.setupDone=1;S.tourDone=1;S.gestSeen=1;if(S.qed&&S.qed.init)return;S.qed={init:Date.now()};save()}catch(e){}}
+  /* Thabat's reminders (adhkar, logging a prayer, tomorrow's plan, the night review, al-Mulk as a task…): about ten a day reached this edition,
+     each opening a page it does not have. Only the Quran's own reminders are left (they all use ICON_BOOK, and on Android open:'quran').
+     The switches live here and in shim.js, never in S.settings: a device that syncs with Thabat would turn them off there too. */
+  const qedNo=()=>{};
+  try{checkPrayers=qedNo}catch(e){}try{checkAdhRem=qedNo}catch(e){}try{ensureMulk=qedNo}catch(e){}try{ensureKahf=qedNo}catch(e){}try{ensureLod=qedNo}catch(e){}
+  try{plCheckAsk=qedNo}catch(e){}try{prayLaterAsk=qedNo}catch(e){}try{badgesCheck=qedNo}catch(e){}try{pnPush=qedNo}catch(e){}try{wlkTick=qedNo}catch(e){}
+  try{tmrDue=()=>false}catch(e){}try{admAt=()=>null}catch(e){}
+  {const _al=alertUser;alertUser=function(title,body,icon,...a){if(icon!==ICON_BOOK)return;const b=$('#mOk');if(b)b.onclick=()=>$('#modal').classList.remove('on');return _al.call(this,title,body,icon,...a)}}
+  hookFn('extraSched',()=>extraSched,f=>{extraSched=f},'post',function(out){if(!Array.isArray(out))return;for(let i=out.length-1;i>=0;i--){const x=out[i];if(!x||x.open!=='quran')out.splice(i,1)}});
+  /* «no reminder while the mushaf is open»: here the mushaf is the only page, so it counted as open all day and no reminder ever came.
+     It counts as open when it was touched in the last ten minutes. */
+  let qedAct=Date.now();['pointerdown','keydown','wheel','touchmove'].forEach(e=>addEventListener(e,()=>{qedAct=Date.now()},{passive:true,capture:true}));
+  {const _mo=qrmMushafOpen;qrmMushafOpen=function(){return _mo()&&Date.now()-qedAct<6e5}}
+  /* the line under a settings group names its first rows: only the ones shown here */
+  sgSub=function(g){const L_=[],R=new Set(QED_ROWS.map(k=>t(k)));sgCards(g).forEach(c=>c.querySelectorAll('.field label').forEach(l=>{const s=l.textContent.trim();if(s&&L_.length<3&&!L_.includes(s)&&!R.has(s))L_.push(s)}));return L_.join(LANG==='ar'?'، ':', ')};
   /* the command palette (Ctrl+K): only the Quran's own commands, settings and the look */
   const QED_CMD=/قرآن|القرآن|مصحف|مصاحف|حفظ|محفوظ|ختم|ورد|تلاو|تفسير|سور|آي|تسميع|مراجعة|الإعدادات|المظهر|الفاتح|الداكن|الألوان|الخطوط|اختصارات|quran|qur'an|mushaf|hifz|memor|khatm|wird|tafsir|surah|sura|ayah|recit|review|settings|theme|dark|light|colou?r|font|shortcut|kuran|hatim|ayet|ayar|tema/i,
     QED_CMDX=/أسبوع|الربع|البطاقات|الجدار|الأفكار|قارن|رمضان|حصاد|سنتي|روابط|الروابط|وسوم|الوسوم|مقال|صوتيات|week|quarter|flashcard|wall|inbox|journal|ramadan|harvest|links?\b|tags?\b|article|my year/i;

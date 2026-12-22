@@ -23,3 +23,6 @@ html.rmotion #thSplash .tsq{animation:none}
 #thSplash .tsl.tsg{background:none;color:inherit;line-height:0;font-size:0}
 #thSplash .tsgw{display:block;height:92px;width:auto;overflow:visible}
 #thSplash .tsg+.tsq{margin-top:-6px}
+
+/* PC: the search button stood against the round button */
+@media(min-width:701px){#gsBtn{inset-inline-end:56px!important}}
