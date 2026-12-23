@@ -11,7 +11,7 @@
 #   - the launcher icon = the edition's logo (edition/logo/android/), in every theme colour like Thabat's (IconSw.java)
 # Tools: JDK temurin-24, Android SDK build-tools 35.0.1, apktool 2.10.0 (paths as on the owner's PC; see CLAUDE.md of Thabat).
 import os, re, shutil, subprocess, sys, zipfile
-VERSION_CODE = 4   # 2 = the edition's own logo · 3 = Thabat 3.235.0, al-Tabari · 4 = 4.0.0, an app of its own
+VERSION_CODE = 5   # 2 = the edition's own logo · 3 = Thabat 3.235.0, al-Tabari · 4 = 4.0.0, an app of its own · 5 = 4.0.1
 PKG = 'tn.thabat.quran'
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST, CACHE = os.path.join(D, 'dist'), os.path.join(D, 'cache')
