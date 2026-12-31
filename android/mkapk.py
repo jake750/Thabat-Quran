@@ -11,7 +11,7 @@
 #   - the launcher icon = the edition's logo (edition/logo/android/), in every theme colour like Thabat's (IconSw.java)
 # Tools: JDK temurin-24, Android SDK build-tools 35.0.1, apktool 2.10.0 (paths as on the owner's PC; see CLAUDE.md of Thabat).
 import os, re, shutil, subprocess, sys, zipfile
-VERSION_CODE = 6   # 2 = the edition's own logo · 3 = Thabat 3.235.0, al-Tabari · 4 = 4.0.0, an app of its own · 5 = 4.0.1 · 6 = 4.1.0
+VERSION_CODE = 7   # 2 = the edition's own logo · 3 = Thabat 3.235.0, al-Tabari · 4 = 4.0.0, an app of its own · 5 = 4.0.1 · 6 = 4.1.0 · 7 = 4.1.1
 PKG = 'tn.thabat.quran'
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST, CACHE = os.path.join(D, 'dist'), os.path.join(D, 'cache')
@@ -24,7 +24,8 @@ CERT = 'cf19fc4a36f04e0ec75c825cce5f99491390c7065c48070ae7156302d04722f0'   # Th
 WORK = os.path.join(CACHE, 'apk-work')
 
 COLORS = {'gold': '#e8b64c', 'orange': '#ff9a3c', 'red': '#ff5e5e', 'pink': '#ff72b8', 'purple': '#ab7dff',
-          'darkblue': '#5b86ff', 'lightblue': '#4fcbff', 'green': '#3fd98a'}   # = Thabat's dev/android/mkicons.py
+          'darkblue': '#5b86ff', 'lightblue': '#4fcbff', 'green': '#3fd98a',
+          'masjid': '#34d399', 'desert': '#e0b07a', 'night': '#a5b4fc', 'ivory': '#d2b27a', 'ink': '#8fb3d9', 'mgold': '#d9b64a'}   # = Thabat's dev/android/mkicons.py
 
 def recolour(im, col):   # Thabat's rule: only the yellow becomes the theme colour, soft edges stay soft
     A = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
